@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../utils/site';
+import { l } from '../i18n/utils';
+
+// Statik sunucular tek bir 404.html sunar; bu yüzden sayfa iki dilli.
+---
+
+<BaseLayout
+  title={`Harita dışı · Off the map (404) — ${site.name}`}
+  description="Aradığın sayfa bulunamadı. · The page you're looking for doesn't exist."
+  noindex
+>
+  <section class="nf container" aria-labelledby="nf-title">
+    <p class="label">404 · Eksik doku · Missing texture</p>
+
+    <div class="nf__tex" aria-hidden="true"></div>
+
+    <div class="nf__lang">
+      <h1 id="nf-title">Haritanın dışına çıktın.</h1>
+      <p class="nf__text">
+        Bu duvarın ötesinde henüz hiçbir şey yok. Level tasarımcısı, yani ben, buraya bir şey koymayı unutmuş
+        olabilir.
+      </p>
+      <div class="nf__actions">
+        <a class="nf__btn mono" href={l('tr', '/')}>Başlangıç noktasına dön</a>
+        <a class="nf__link mono" href={l('tr', '/#projects')}>Projelere göz at</a>
+      </div>
+    </div>
+
+    <div class="nf__lang nf__lang--en" lang="en">
+      <p class="nf__en-title">You've walked off the map.</p>
+      <p class="nf__text">
+        There's nothing past this wall yet. The level designer (that's me) probably forgot to put something here.
+      </p>
+      <div class="nf__actions">
+        <a class="nf__btn mono" href={l('en', '/')}>Back to the start</a>
+        <a class="nf__link mono" href={l('en', '/#projects')}>Browse projects</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    min-height: 100dvh;
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: var(--space-m);
+    padding-block: 8rem var(--space-xl);
+  }
+  .nf__lang {
+    display: grid;
+    gap: var(--space-m);
+    justify-items: start;
+  }
+  .nf h1 {
+    font-size: var(--step-5);
+    max-width: 14ch;
+  }
+  .nf__lang--en {
+    margin-top: var(--space-l);
+    padding-top: var(--space-l);
+    border-top: var(--border);
+  }
+  .nf__en-title {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--step-3);
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-display);
+    max-width: 20ch;
+  }
+  .nf__text {
+    font-size: var(--step-1);
+    max-width: 40ch;
+  }
+
+  /* Eksik doku göndermesi: sıcak tonlarda dama deseni */
+  .nf__tex {
+    width: clamp(6rem, 18vw, 10rem);
+    aspect-ratio: 1;
+    border: var(--border);
+    background-image: conic-gradient(
+      var(--color-surface) 25%,
+      var(--color-line) 0 50%,
+      var(--color-surface) 0 75%,
+      var(--color-line) 0
+    );
+    background-size: 25% 25%;
+  }
+
+  .nf__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-l);
+  }
+  .nf__btn {
+    padding: var(--space-xs) var(--space-m);
+    border: 1px solid var(--color-text);
+    text-decoration: none;
+    transition:
+      border-color var(--duration-base) var(--ease-out),
+      color var(--duration-base) var(--ease-out);
+  }
+  .nf__btn:hover,
+  .nf__btn:focus-visible {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+  .nf__link {
+    color: var(--color-text-muted);
+  }
+</style>

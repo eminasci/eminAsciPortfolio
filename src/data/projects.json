@@ -1,0 +1,778 @@
+[
+  {
+    "slug": "space-soldiers",
+    "type": "game",
+    "title": "Space Soldiers",
+    "year": 2024,
+    "role": {
+      "tr": "Oyun geliştirici",
+      "en": "Game developer"
+    },
+    "summary": {
+      "tr": "Dünya kurulumu, uzay gemisi fiziği ve timeline üzerine çalıştığım Unity oyunu.",
+      "en": "A Unity game where I worked on world building, spaceship physics and the timeline."
+    },
+    "description": {
+      "tr": "Space Soldiers'ta dünya kurulumuna, uzay gemisi fiziğine ve timeline kurgusuna odaklandım. Oyun Unity ile geliştirildi. Proje GitHub'a yüklenemeyecek kadar büyük olduğu için depoda yalnızca scriptler var; oyunu videodan izleyebilirsin.",
+      "en": "In Space Soldiers I focused on world building, spaceship physics and the timeline setup. The game was developed with Unity. The project is too large to upload to GitHub, so the repository only contains the scripts; you can watch the game in the video."
+    },
+    "stack": [
+      "Unity",
+      "C#"
+    ],
+    "cover": null,
+    "video": "https://www.youtube.com/watch?v=c4vwMBB8jOY",
+    "github": "https://github.com/eminasci/SpaceSoldiers",
+    "itch": "",
+    "steam": "",
+    "demo": "",
+    "screenshots": [],
+    "featured": true,
+    "poster": "/images/projects/space-soldiers/poster.jpg"
+  },
+  {
+    "slug": "space-monkey",
+    "type": "game",
+    "title": "Space Monkey",
+    "year": 2024,
+    "role": {
+      "tr": "Oyun geliştirici",
+      "en": "Game developer"
+    },
+    "summary": {
+      "tr": "Seviye tasarımından çok fizik ve mekaniğe odaklanan bir Unity projesi.",
+      "en": "A Unity project focused on physics and mechanics rather than level design."
+    },
+    "description": {
+      "tr": "Space Monkey'de seviye tasarımından çok oyunun fiziğine ve mekaniklerine odaklandım. Unity ile geliştirildi. Oynanış videosu bu sayfada.",
+      "en": "In Space Monkey I focused on the game's physics and mechanics rather than level design. It was made with Unity. The gameplay video is on this page."
+    },
+    "stack": [
+      "Unity",
+      "C#"
+    ],
+    "cover": null,
+    "video": "https://www.youtube.com/watch?v=tfQb3x7nY3A",
+    "github": "https://github.com/eminasci/SpaceMonkey",
+    "itch": "",
+    "steam": "",
+    "demo": "",
+    "screenshots": [],
+    "featured": true,
+    "poster": "/images/projects/space-monkey/poster.jpg"
+  },
+  {
+    "slug": "pong-game",
+    "type": "game",
+    "title": "Pong",
+    "year": 2023,
+    "role": {
+      "tr": "Oyun geliştirici",
+      "en": "Game developer"
+    },
+    "summary": {
+      "tr": "Yapay zekâya karşı (PvE) ya da arkadaşınla (PvP) oynanan 2D Pong.",
+      "en": "A 2D Pong you can play against the AI (PvE) or a friend (PvP)."
+    },
+    "description": {
+      "tr": "Unity ile geliştirdiğim 2D bir Pong oyunu. PvE modunda rakip yapay zekâ seni zorlar, PvP modunda arkadaşlarınla oynayabilirsin. Bu projede özellikle rakibin yapay zekâsına ve iki kişilik oyun moduna odaklandım.",
+      "en": "A 2D Pong game I developed with Unity. In PvE mode a capable AI opponent challenges you; in PvP mode you can play with friends. I focused mainly on the opponent's artificial intelligence and the two-player mode."
+    },
+    "stack": [
+      "Unity",
+      "C#"
+    ],
+    "cover": null,
+    "video": "https://youtu.be/UABL7ip7_2k",
+    "github": "https://github.com/eminasci/PongGameSource",
+    "itch": "",
+    "steam": "",
+    "demo": "",
+    "screenshots": [],
+    "featured": true,
+    "poster": "/images/projects/pong-game/poster.jpg"
+  },
+  {
+    "slug": "exercise-designer-engine",
+    "type": "software",
+    "title": {
+      "tr": "Egzersiz Tasarımcısı Motoru",
+      "en": "Exercise Designer Engine"
+    },
+    "year": 2026,
+    "role": {
+      "tr": "Oyun ve yazılım geliştirici, Minticity",
+      "en": "Game and software developer, Minticity"
+    },
+    "summary": {
+      "tr": "Eğitimcilerin kod yazmadan özelleştirilebilir, oyunlaştırılmış öğrenme içerikleri üretmesini sağlayan veri odaklı oyun motoru.",
+      "en": "A data-driven game engine that lets educators create customizable, gamified learning content without writing code."
+    },
+    "description": {
+      "tr": "Minticity V5 oyunlarının ortak çekirdeği olan Game Mechanics projesi. Phaser.js istemcisi ve .NET arka ucu üzerine kurulu bu motorda egzersizler koddan değil veriden tanımlanır: içerik, kurallar ve geri bildirim eğitimci tarafından belirlenir, motor bunu oynanabilir bir oyuna çevirir. Böylece her yeni egzersiz için yeniden kod yazmak yerine aynı mekanik şablonları farklı içeriklerle yeniden kullanılıyor.",
+      "en": "The Game Mechanics project, the shared core of the Minticity V5 games. In this engine, built on a Phaser.js client and a .NET backend, exercises are defined by data rather than code: content, rules and feedback are set by the educator, and the engine turns them into a playable game. Instead of writing new code for every exercise, the same mechanic templates are reused with different content."
+    },
+    "highlights": [
+      {
+        "title": {
+          "tr": "Veri odaklı egzersizler",
+          "en": "Data-driven exercises"
+        },
+        "text": {
+          "tr": "İçerik, kurallar ve geri bildirim veriyle tanımlanır; yeni bir egzersiz için kod değişikliği gerekmez.",
+          "en": "Content, rules and feedback are defined as data; a new exercise needs no code change."
+        }
+      },
+      {
+        "title": {
+          "tr": "Kodsuz özelleştirme",
+          "en": "No-code customization"
+        },
+        "text": {
+          "tr": "Eğitimciler kelime listelerini, seviyeleri ve zorluğu kendileri ayarlar.",
+          "en": "Educators tune word lists, levels and difficulty themselves."
+        }
+      },
+      {
+        "title": {
+          "tr": "Yeniden kullanılabilir mekanikler",
+          "en": "Reusable mechanics"
+        },
+        "text": {
+          "tr": "Eşleştirme, hafıza, sınıflandırma ve yarış gibi mekanikler tek motor üzerinde şablon olarak çalışır.",
+          "en": "Mechanics such as matching, memory, sorting and racing run as templates on a single engine."
+        }
+      },
+      {
+        "title": {
+          "tr": "Phaser.js ve .NET",
+          "en": "Phaser.js and .NET"
+        },
+        "text": {
+          "tr": "Tarayıcıda çalışan oyun istemcisi ve .NET tabanlı arka uç hizmetleri.",
+          "en": "A browser-based game client with .NET-based backend services."
+        }
+      }
+    ],
+    "stack": [
+      "Phaser.js",
+      "JavaScript",
+      ".NET",
+      "C#"
+    ],
+    "cover": null,
+    "video": "",
+    "github": "",
+    "itch": "",
+    "steam": "",
+    "demo": "",
+    "screenshots": [],
+    "featured": true,
+    "highlightsTitle": {
+      "tr": "Öne çıkanlar",
+      "en": "Highlights"
+    }
+  },
+  {
+    "slug": "nakama-server",
+    "type": "software",
+    "title": "Nakama Server",
+    "year": 2026,
+    "cover": null,
+    "video": "",
+    "github": "",
+    "itch": "",
+    "steam": "",
+    "demo": "",
+    "screenshots": [],
+    "featured": false,
+    "role": {
+      "tr": "Yazılım geliştirici, Minticity",
+      "en": "Software developer, Minticity"
+    },
+    "summary": {
+      "tr": "Minticity oyunlarının arka uç ihtiyaçları için kurulan Nakama oyun sunucusu.",
+      "en": "A Nakama game server set up for the backend needs of the Minticity games."
+    },
+    "description": {
+      "tr": "Minticity V5 oyunlarının oyuncu ve oyun verisi gibi arka uç ihtiyaçlarını karşılayan, açık kaynaklı Nakama oyun sunucusu üzerine kurulu servis.",
+      "en": "A service built on the open-source Nakama game server, covering backend needs of the Minticity V5 games such as player and game data."
+    },
+    "stack": [
+      "Nakama"
+    ]
+  },
+  {
+    "slug": "minti-racer",
+    "type": "game",
+    "title": "Minti Racer",
+    "year": 2026,
+    "cover": null,
+    "video": "",
+    "github": "",
+    "itch": "",
+    "steam": "",
+    "demo": "",
+    "screenshots": [],
+    "featured": false,
+    "role": {
+      "tr": "Oyun geliştirici, Minticity",
+      "en": "Game developer, Minticity"
+    },
+    "summary": {
+      "tr": "Doğru cevaplarla hızlanılan yarış oyunu.",
+      "en": "A racing game where correct answers speed you up."
+    },
+    "description": {
+      "tr": "Minticity V5 için geliştirdiğim Almanca öğrenme oyunlarından biri. Doğru cevap verdikçe aracın hızlanır, yanlış cevap seni yavaşlatır. Oyun, ortak egzersiz motoru üzerinde çalışır.",
+      "en": "One of the German-learning games I built for Minticity V5. Answer correctly and your vehicle speeds up; answer wrong and you slow down. The game runs on the shared exercise engine."
+    },
+    "stack": [
+      "Phaser.js",
+      "JavaScript"
+    ]
+  },
+  {
+    "slug": "minti-schleuder",
+    "type": "game",
+    "title": "Minti Schleuder",
+    "year": 2026,
+    "cover": null,
+    "video": "",
+    "github": "",
+    "itch": "",
+    "steam": "",
+    "demo": "",
+    "screenshots": [],
+    "featured": false,
+    "role": {
+      "tr": "Oyun geliştirici, Minticity",
+      "en": "Game developer, Minticity"
+    },
+    "summary": {
+      "tr": "Sapanla fırlatma: doğru cevabı fizik tabanlı atışla vurma.",
+      "en": "Slingshot: hitting the right answer with a physics-based shot."
+    },
+    "description": {
+      "tr": "Minticity V5 için geliştirdiğim Almanca öğrenme oyunlarından biri. Oyuncu sapanı gererek fırlatır ve fizik tabanlı atışla doğru cevabı hedef alır. Oyun, ortak egzersiz motoru üzerinde çalışır.",
+      "en": "One of the German-learning games I built for Minticity V5. The player pulls back a slingshot and aims a physics-based shot at the right answer. The game runs on the shared exercise engine."
+    },
+    "stack": [
+      "Phaser.js",
+      "JavaScript"
+    ]
+  },
+  {
+    "slug": "minti-millionar",
+    "type": "game",
+    "title": "Minti Millionar",
+    "year": 2026,
+    "cover": null,
+    "video": "",
+    "github": "",
+    "itch": "",
+    "steam": "",
+    "demo": "",
+    "screenshots": [],
+    "featured": false,
+    "role": {
+      "tr": "Oyun geliştirici, Minticity",
+      "en": "Game developer, Minticity"
+    },
+    "summary": {
+      "tr": "Kademeli ödüllü, çoktan seçmeli bilgi yarışması.",
+      "en": "A multiple-choice quiz show with escalating prizes."
+    },
+    "description": {
+      "tr": "Minticity V5 için geliştirdiğim Almanca öğrenme oyunlarından biri. Her doğru cevapla bir üst ödül basamağına çıkılan, çoktan seçmeli bilgi yarışması. Oyun, ortak egzersiz motoru üzerinde çalışır.",
+      "en": "One of the German-learning games I built for Minticity V5. A multiple-choice quiz show where every correct answer moves you up a prize ladder. The game runs on the shared exercise engine."
+    },
+    "stack": [
+      "Phaser.js",
+      "JavaScript"
+    ]
+  },
+  {
+    "slug": "minti-match",
+    "type": "game",
+    "title": "Minti Match",
+    "year": 2026,
+    "cover": null,
+    "video": "",
+    "github": "",
+    "itch": "",
+    "steam": "",
+    "demo": "",
+    "screenshots": [],
+    "featured": false,
+    "role": {
+      "tr": "Oyun geliştirici, Minticity",
+      "en": "Game developer, Minticity"
+    },
+    "summary": {
+      "tr": "Kelime ve görselleri eşleştirme.",
+      "en": "Matching words with images."
+    },
+    "description": {
+      "tr": "Minticity V5 için geliştirdiğim Almanca öğrenme oyunlarından biri. Çocuklara yönelik bir eşleştirme oyunu: kelimeler ve görseller doğru çiftlere taşınır. Oyun, ortak egzersiz motoru üzerinde çalışır.",
+      "en": "One of the German-learning games I built for Minticity V5. A matching game for kids: words and images are paired up correctly. The game runs on the shared exercise engine."
+    },
+    "stack": [
+      "Phaser.js",
+      "JavaScript"
+    ]
+  },
+  {
+    "slug": "minti-memo",
+    "type": "game",
+    "title": "Minti Memo",
+    "year": 2026,
+    "cover": null,
+    "video": "",
+    "github": "",
+    "itch": "",
+    "steam": "",
+    "demo": "",
+    "screenshots": [],
+    "featured": false,
+    "role": {
+      "tr": "Oyun geliştirici, Minticity",
+      "en": "Game developer, Minticity"
+    },
+    "summary": {
+      "tr": "Hafıza kartları: kartları çevirip eşlerini bulma.",
+      "en": "Memory cards: flip cards and find the pairs."
+    },
+    "description": {
+      "tr": "Minticity V5 için geliştirdiğim Almanca öğrenme oyunlarından biri. Klasik hafıza oyunu: kartları çevirip kelime ve görsel eşlerini bulma. Oyun, ortak egzersiz motoru üzerinde çalışır.",
+      "en": "One of the German-learning games I built for Minticity V5. The classic memory game: flip cards to find matching word and image pairs. The game runs on the shared exercise engine."
+    },
+    "stack": [
+      "Phaser.js",
+      "JavaScript"
+    ]
+  },
+  {
+    "slug": "paar-spiel",
+    "type": "game",
+    "title": "Paar Spiel",
+    "year": 2026,
+    "cover": null,
+    "video": "",
+    "github": "",
+    "itch": "",
+    "steam": "",
+    "demo": "",
+    "screenshots": [],
+    "featured": false,
+    "role": {
+      "tr": "Oyun geliştirici, Minticity",
+      "en": "Game developer, Minticity"
+    },
+    "summary": {
+      "tr": "Çift bulma: birbirine ait kelime veya görsel çiftlerini eşleştirme.",
+      "en": "Pairs: matching words or images that belong together."
+    },
+    "description": {
+      "tr": "Minticity V5 için geliştirdiğim Almanca öğrenme oyunlarından biri. Birbirine ait kelime veya görsel çiftlerini bulma üzerine kurulu çocuk oyunu. Oyun, ortak egzersiz motoru üzerinde çalışır.",
+      "en": "One of the German-learning games I built for Minticity V5. A kids game about finding words or images that belong together. The game runs on the shared exercise engine."
+    },
+    "stack": [
+      "Phaser.js",
+      "JavaScript"
+    ]
+  },
+  {
+    "slug": "puzzle-spiel",
+    "type": "game",
+    "title": "Puzzle Spiel",
+    "year": 2026,
+    "cover": null,
+    "video": "",
+    "github": "",
+    "itch": "",
+    "steam": "",
+    "demo": "",
+    "screenshots": [],
+    "featured": false,
+    "role": {
+      "tr": "Oyun geliştirici, Minticity",
+      "en": "Game developer, Minticity"
+    },
+    "summary": {
+      "tr": "Parçaları yerine koyarak tamamlanan yapboz.",
+      "en": "A jigsaw completed by putting the pieces in place."
+    },
+    "description": {
+      "tr": "Minticity V5 için geliştirdiğim Almanca öğrenme oyunlarından biri. Çocuklar için yapboz: parçalar yerine yerleştirilerek görsel ve kelime tamamlanır. Oyun, ortak egzersiz motoru üzerinde çalışır.",
+      "en": "One of the German-learning games I built for Minticity V5. A jigsaw for kids: pieces are placed to complete the picture and the word. The game runs on the shared exercise engine."
+    },
+    "stack": [
+      "Phaser.js",
+      "JavaScript"
+    ]
+  },
+  {
+    "slug": "der-die-das",
+    "type": "game",
+    "title": "Der Die Das",
+    "year": 2026,
+    "cover": null,
+    "video": "",
+    "github": "",
+    "itch": "",
+    "steam": "",
+    "demo": "",
+    "screenshots": [],
+    "featured": false,
+    "role": {
+      "tr": "Oyun geliştirici, Minticity",
+      "en": "Game developer, Minticity"
+    },
+    "summary": {
+      "tr": "İsimleri doğru artikele (der, die, das) sınıflandırma.",
+      "en": "Sorting nouns into the correct article (der, die, das)."
+    },
+    "description": {
+      "tr": "Minticity V5 için geliştirdiğim Almanca öğrenme oyunlarından biri. Almanca isimlerin artikelini (der, die, das) doğru kutuya atama üzerine kurulu sınıflandırma oyunu. Oyun, ortak egzersiz motoru üzerinde çalışır.",
+      "en": "One of the German-learning games I built for Minticity V5. A sorting game about assigning German nouns to the right article (der, die, das). The game runs on the shared exercise engine."
+    },
+    "stack": [
+      "Phaser.js",
+      "JavaScript"
+    ]
+  },
+  {
+    "slug": "buchstaben-salat",
+    "type": "game",
+    "title": "Buchstaben Salat",
+    "year": 2026,
+    "cover": null,
+    "video": "",
+    "github": "",
+    "itch": "",
+    "steam": "",
+    "demo": "",
+    "screenshots": [],
+    "featured": false,
+    "role": {
+      "tr": "Oyun geliştirici, Minticity",
+      "en": "Game developer, Minticity"
+    },
+    "summary": {
+      "tr": "Karışık harflerden doğru kelimeyi oluşturma.",
+      "en": "Building the right word from scrambled letters."
+    },
+    "description": {
+      "tr": "Minticity V5 için geliştirdiğim Almanca öğrenme oyunlarından biri. Karışık verilen harflerden doğru kelimeyi oluşturma (harf salatası). Oyun, ortak egzersiz motoru üzerinde çalışır.",
+      "en": "One of the German-learning games I built for Minticity V5. Build the right word from scrambled letters (letter salad). The game runs on the shared exercise engine."
+    },
+    "stack": [
+      "Phaser.js",
+      "JavaScript"
+    ]
+  },
+  {
+    "slug": "hopp-das-wort",
+    "type": "game",
+    "title": "Hopp Das Wort",
+    "year": 2026,
+    "cover": null,
+    "video": "",
+    "github": "",
+    "itch": "",
+    "steam": "",
+    "demo": "",
+    "screenshots": [],
+    "featured": false,
+    "role": {
+      "tr": "Oyun geliştirici, Minticity",
+      "en": "Game developer, Minticity"
+    },
+    "summary": {
+      "tr": "Doğru kelimeye zıplayarak ilerleme.",
+      "en": "Hopping onto the right word to move forward."
+    },
+    "description": {
+      "tr": "Minticity V5 için geliştirdiğim Almanca öğrenme oyunlarından biri. Karakter doğru kelimelere zıplayarak ilerler. Oyun, ortak egzersiz motoru üzerinde çalışır.",
+      "en": "One of the German-learning games I built for Minticity V5. The character moves forward by hopping onto the right words. The game runs on the shared exercise engine."
+    },
+    "stack": [
+      "Phaser.js",
+      "JavaScript"
+    ]
+  },
+  {
+    "slug": "chef-koch-minti",
+    "type": "game",
+    "title": "Chef Koch Minti",
+    "year": 2026,
+    "cover": null,
+    "video": "",
+    "github": "",
+    "itch": "",
+    "steam": "",
+    "demo": "",
+    "screenshots": [],
+    "featured": false,
+    "role": {
+      "tr": "Oyun geliştirici, Minticity",
+      "en": "Game developer, Minticity"
+    },
+    "summary": {
+      "tr": "Şef Minti'nin mutfağında malzeme ve kelimeleri doğru yerlere koyma.",
+      "en": "Putting ingredients and words in the right places in Chef Minti's kitchen."
+    },
+    "description": {
+      "tr": "Minticity V5 için geliştirdiğim Almanca öğrenme oyunlarından biri. Mutfak temalı oyunda malzemeler ve kelimeler doğru yerlere yerleştirilir. Oyun, ortak egzersiz motoru üzerinde çalışır.",
+      "en": "One of the German-learning games I built for Minticity V5. In this kitchen-themed game, ingredients and words are put in the right places. The game runs on the shared exercise engine."
+    },
+    "stack": [
+      "Phaser.js",
+      "JavaScript"
+    ]
+  },
+  {
+    "slug": "vokabelspiel",
+    "type": "game",
+    "title": "Vokabelspiel",
+    "year": 2026,
+    "cover": null,
+    "video": "",
+    "github": "",
+    "itch": "",
+    "steam": "",
+    "demo": "",
+    "screenshots": [],
+    "featured": false,
+    "role": {
+      "tr": "Oyun geliştirici, Minticity",
+      "en": "Game developer, Minticity"
+    },
+    "summary": {
+      "tr": "Kelime bilgisini ölçen ve pekiştiren sözcük oyunu.",
+      "en": "A vocabulary game that tests and reinforces word knowledge."
+    },
+    "description": {
+      "tr": "Minticity V5 için geliştirdiğim Almanca öğrenme oyunlarından biri. Kelime dağarcığını ölçen ve tekrar ettiren bir sözcük oyunu. Oyun, ortak egzersiz motoru üzerinde çalışır.",
+      "en": "One of the German-learning games I built for Minticity V5. A word game that tests and reinforces vocabulary. The game runs on the shared exercise engine."
+    },
+    "stack": [
+      "Phaser.js",
+      "JavaScript"
+    ]
+  },
+  {
+    "slug": "woerter-spiel",
+    "type": "game",
+    "title": "Wörter Spiel",
+    "year": 2026,
+    "cover": null,
+    "video": "",
+    "github": "",
+    "itch": "",
+    "steam": "",
+    "demo": "",
+    "screenshots": [],
+    "featured": false,
+    "role": {
+      "tr": "Oyun geliştirici, Minticity",
+      "en": "Game developer, Minticity"
+    },
+    "summary": {
+      "tr": "Kelime oluşturma ve tanıma üzerine kurulu sözcük oyunu.",
+      "en": "A word game built around forming and recognizing words."
+    },
+    "description": {
+      "tr": "Minticity V5 için geliştirdiğim Almanca öğrenme oyunlarından biri. Kelime oluşturma ve tanıma üzerine kurulu çocuk oyunu. Oyun, ortak egzersiz motoru üzerinde çalışır.",
+      "en": "One of the German-learning games I built for Minticity V5. A kids game built around forming and recognizing words. The game runs on the shared exercise engine."
+    },
+    "stack": [
+      "Phaser.js",
+      "JavaScript"
+    ]
+  },
+  {
+    "slug": "alpharad",
+    "type": "game",
+    "title": "Alpharad",
+    "year": 2026,
+    "cover": null,
+    "video": "",
+    "github": "",
+    "itch": "",
+    "steam": "",
+    "demo": "",
+    "screenshots": [],
+    "featured": false,
+    "role": {
+      "tr": "Oyun geliştirici, Minticity",
+      "en": "Game developer, Minticity"
+    },
+    "summary": {
+      "tr": "Harf çarkı: çarkın verdiği harflerle alfabe bilgisini pekiştirme.",
+      "en": "Letter wheel: reinforcing alphabet knowledge with the letters the wheel gives."
+    },
+    "description": {
+      "tr": "Minticity V5 için geliştirdiğim Almanca öğrenme oyunlarından biri. Çarkın verdiği harflerle alfabe ve harf bilgisi pekiştirilir. Oyun, ortak egzersiz motoru üzerinde çalışır.",
+      "en": "One of the German-learning games I built for Minticity V5. The letters the wheel gives are used to reinforce the alphabet and letter knowledge. The game runs on the shared exercise engine."
+    },
+    "stack": [
+      "Phaser.js",
+      "JavaScript"
+    ]
+  },
+  {
+    "slug": "was-macht-minti-gern",
+    "type": "game",
+    "title": "Was macht Minti gern",
+    "year": 2026,
+    "cover": null,
+    "video": "",
+    "github": "",
+    "itch": "",
+    "steam": "",
+    "demo": "",
+    "screenshots": [],
+    "featured": false,
+    "role": {
+      "tr": "Oyun geliştirici, Minticity",
+      "en": "Game developer, Minticity"
+    },
+    "summary": {
+      "tr": "\"Minti ne yapmayı sever?\": etkinlikleri doğru fiil ve cümlelerle eşleştirme.",
+      "en": "\"What does Minti like to do?\": matching activities with the right verbs and sentences."
+    },
+    "description": {
+      "tr": "Minticity V5 için geliştirdiğim Almanca öğrenme oyunlarından biri. Minti'nin sevdiği etkinlikler doğru fiil ve cümlelerle eşleştirilir. Oyun, ortak egzersiz motoru üzerinde çalışır.",
+      "en": "One of the German-learning games I built for Minticity V5. Minti's favorite activities are matched with the right verbs and sentences. The game runs on the shared exercise engine."
+    },
+    "stack": [
+      "Phaser.js",
+      "JavaScript"
+    ]
+  },
+  {
+    "slug": "meb-software",
+    "type": "software",
+    "title": "MEB Software",
+    "year": 2023,
+    "role": {
+      "tr": "Mezuniyet tezi, ön yüz",
+      "en": "Graduation thesis, frontend"
+    },
+    "summary": {
+      "tr": "Bayraklı'daki okullarda test edilen mezuniyet tezi projemin ön yüzü.",
+      "en": "The frontend of my graduation thesis, tested in schools in Bayraklı."
+    },
+    "description": {
+      "tr": "Bayraklı İlçe Milli Eğitim Müdürü Şuayip Öner'in mentorluğunda gerçekleştirdiğim üniversite mezuniyet tezimin ön yüz kısmı. Proje Bayraklı'daki okullarda test ediliyor. Vue.js ile yazıldı; arka yüzü ayrı bir projede (MEB Software API).",
+      "en": "The frontend of my university graduation thesis, carried out under the mentorship of Şuayip Öner, the Bayraklı District Director of National Education. The project is being tested in schools in Bayraklı. It is written with Vue.js; the backend lives in a separate project (MEB Software API)."
+    },
+    "stack": [
+      "Vue.js",
+      "JavaScript"
+    ],
+    "cover": null,
+    "video": "",
+    "github": "https://github.com/eminasci/mebsoftware",
+    "itch": "",
+    "steam": "",
+    "demo": "",
+    "screenshots": [],
+    "featured": true
+  },
+  {
+    "slug": "meb-software-api",
+    "type": "software",
+    "title": "MEB Software API",
+    "year": 2023,
+    "role": {
+      "tr": "Mezuniyet tezi, arka yüz",
+      "en": "Graduation thesis, backend"
+    },
+    "summary": {
+      "tr": "Mezuniyet tezi projemin C# ile yazılmış Web API kısmı.",
+      "en": "The C# Web API part of my graduation thesis project."
+    },
+    "description": {
+      "tr": "Bayraklı İlçe Milli Eğitim Müdürü Şuayip Öner'in mentorluğunda gerçekleştirdiğim mezuniyet tezimin Web API kısmı. Proje Bayraklı'daki okullarda test ediliyor. Ön yüzü MEB Software projesinde.",
+      "en": "The Web API part of my graduation thesis, carried out under the mentorship of Şuayip Öner, the Bayraklı District Director of National Education. The project is being tested in schools in Bayraklı. Its frontend is the MEB Software project."
+    },
+    "stack": [
+      "C#",
+      "ASP.NET Core Web API"
+    ],
+    "cover": null,
+    "video": "",
+    "github": "https://github.com/eminasci/mebsoftwareApi",
+    "itch": "",
+    "steam": "",
+    "demo": "",
+    "screenshots": [],
+    "featured": false
+  },
+  {
+    "slug": "rick-and-morty-explorer",
+    "type": "software",
+    "title": "Rick and Morty Explorer",
+    "year": 2024,
+    "role": {
+      "tr": "Geliştirici",
+      "en": "Developer"
+    },
+    "summary": {
+      "tr": "Rick and Morty API'sini kullanan, filtreli ve \"Bunu mu demek istediniz?\" özellikli Vue uygulaması.",
+      "en": "A Vue app on the Rick and Morty API with dynamic filtering and a \"Did you mean\" feature."
+    },
+    "description": {
+      "tr": "Tüm cihazlarda akıcı çalışan, tamamen duyarlı (responsive) bir arayüz. Filtreleme sistemi dinamik çalışır ve \"Bunu mu demek istediniz?\" özelliği küçük yazım hatalarını doğru sonuçlara yönlendirir. Proje Vue.js ile parça parça kodlandı.",
+      "en": "A fully responsive interface that feels smooth on every device. The filtering system works dynamically, and a \"Did you mean\" feature steers small spelling mistakes toward the right results. The project was coded piece by piece in Vue.js."
+    },
+    "stack": [
+      "Vue 3",
+      "Vite",
+      "JavaScript",
+      "CSS"
+    ],
+    "cover": null,
+    "video": "",
+    "github": "https://github.com/eminasci/RickAndMortyOpenApi",
+    "itch": "",
+    "steam": "",
+    "demo": "",
+    "screenshots": [],
+    "featured": false
+  },
+  {
+    "slug": "block-cipher-password-app",
+    "type": "software",
+    "title": "Block Cipher Password App",
+    "year": 2023,
+    "role": {
+      "tr": "Geliştirici",
+      "en": "Developer"
+    },
+    "summary": {
+      "tr": "Parolaları şifreleyerek saklayan, iki katmanlı şifreleme kullanan bir web uygulaması.",
+      "en": "A web app that stores passwords encrypted, using a two-layer encryption scheme."
+    },
+    "description": {
+      "tr": "Parolalarını güvenle şifreleyerek saklayabileceğin bir web sitesi. İçeride \"Kulpu\" adını verdiğim ek bir şifreleme sistemi var; ardından SHA256 ile şifreleme yapılıyor.",
+      "en": "A website where you can store your passwords securely, encrypted. It has an extra encryption layer I call \"Kulpu\", followed by SHA256 encryption."
+    },
+    "stack": [
+      "Vue.js",
+      "JavaScript",
+      "SHA-256"
+    ],
+    "cover": null,
+    "video": "",
+    "github": "https://github.com/eminasci/BlockCipherPasswordApp",
+    "itch": "",
+    "steam": "",
+    "demo": "",
+    "screenshots": [],
+    "featured": false
+  }
+]

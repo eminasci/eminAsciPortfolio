@@ -1,0 +1,58 @@
+---
+import Icon from './Icon.astro';
+import type { IconName } from '../types/icon';
+import { safeHref } from '../utils/media';
+import { getLocale, useUi } from '../i18n/utils';
+
+interface Props {
+  /** Boş/geçersizse hiçbir şey render edilmez. */
+  href?: string | null | undefined;
+  label: string;
+  icon: IconName;
+}
+
+const { href, label, icon } = Astro.props;
+const url = safeHref(href);
+const ui = useUi(getLocale(Astro));
+---
+
+{
+  url && (
+    <a class="plink" href={url} target="_blank" rel="noopener noreferrer">
+      <Icon name={icon} />
+      <span class="plink__label">{label}</span>
+      <span class="visually-hidden">{ui.project.newTab}</span>
+      <Icon name="external" size={16} />
+    </a>
+  )
+}
+
+<style>
+  .plink {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-xs) var(--space-s);
+    border: var(--border);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    transition:
+      border-color var(--duration-base) var(--ease-out),
+      background-color var(--duration-base) var(--ease-out);
+  }
+  .plink:hover,
+  .plink:focus-visible {
+    border-color: var(--color-accent);
+    background-color: var(--color-surface);
+  }
+  .plink :global(.icon:last-child) {
+    color: var(--color-text-muted);
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+  .plink:hover :global(.icon:last-child) {
+    transform: translate(2px, -2px);
+  }
+</style>

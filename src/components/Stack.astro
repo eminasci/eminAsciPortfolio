@@ -1,0 +1,106 @@
+---
+import { site } from '../utils/site';
+import { cleanList } from '../types/project';
+import { getLocale, useUi, tx } from '../i18n/utils';
+
+const locale = getLocale(Astro);
+const ui = useUi(locale);
+
+const groups = site.stack
+  .map((g) => ({ label: tx(g.label, locale), items: cleanList(g.items) }))
+  .filter((g) => g.label.trim() && g.items.length > 0);
+---
+
+{
+  groups.length > 0 && (
+    <section id="stack" class="stack container" aria-labelledby="stack-title">
+      <h2 id="stack-title" class="label" data-reveal>
+        {ui.stack.title}
+      </h2>
+      <div class="stack__groups">
+        {groups.map((g) => (
+          <div class="group" data-reveal>
+            <h3 class="group__label mono muted">{g.label}</h3>
+            <ul role="list" class="group__items">
+              {g.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .stack {
+    padding-block: 0 var(--space-section);
+    display: grid;
+    gap: var(--space-l);
+  }
+  .stack > h2 {
+    font-size: var(--step--1);
+    font-weight: 400;
+    line-height: var(--leading-body);
+  }
+  .stack__groups {
+    border-top: var(--border);
+  }
+  .group {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+    padding-block: var(--space-l);
+    border-bottom: var(--border);
+  }
+  .group__label {
+    grid-column: 1 / 4;
+    font-weight: 400;
+    padding-top: 0.6em;
+  }
+  .group__items {
+    font-family: var(--font-display);
+    grid-column: 4 / 13;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-m);
+    padding: 0;
+    font-size: var(--step-3);
+    line-height: 1.25;
+    letter-spacing: var(--tracking-display);
+  }
+  .group__items li {
+    list-style: none;
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-m);
+    transition: color var(--duration-base) var(--ease-out);
+  }
+  /* Öğeler arası ince ayraç */
+  .group__items li:not(:last-child)::after {
+    content: '/';
+    /* Ekran okuyucular süs ayracını okumasın (destekleyen tarayıcılarda) */
+    content: '/' / '';
+    color: var(--color-line);
+  }
+  .group__items:hover li {
+    color: var(--color-text-muted);
+  }
+  .group__items li:hover {
+    color: var(--color-text);
+  }
+
+  @media (max-width: 767px) {
+    .group {
+      row-gap: var(--space-s);
+    }
+    .group__label,
+    .group__items {
+      grid-column: 1 / -1;
+    }
+    .group__items {
+      font-size: var(--step-2);
+    }
+  }
+</style>

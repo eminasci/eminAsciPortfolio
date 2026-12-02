@@ -1,0 +1,90 @@
+---
+import type { Project } from '../types/project';
+import { cleanString } from '../types/project';
+import { getLocale, tx } from '../i18n/utils';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const locale = getLocale(Astro);
+
+// Başlığı boş olan madde ve boş liste render edilmez.
+const items = (project.highlights ?? [])
+  .map((h) => ({ title: cleanString(tx(h.title, locale)), text: cleanString(tx(h.text, locale)) }))
+  .filter((h): h is { title: string; text: string | undefined } => Boolean(h.title));
+const heading = cleanString(tx(project.highlightsTitle, locale));
+---
+
+{
+  items.length > 0 && (
+    <section class="hl container" aria-labelledby="hl-title">
+      {heading && (
+        <h2 id="hl-title" class="label">
+          {heading}
+        </h2>
+      )}
+      <ol class="hl__list" role="list">
+        {items.map((h, i) => (
+          <li class="hl__item">
+            <span class="hl__n mono muted" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <h3 class="hl__title">{h.title}</h3>
+            {h.text && <p class="hl__text muted">{h.text}</p>}
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+<style>
+  .hl {
+    display: grid;
+    gap: var(--space-m);
+  }
+  .hl h2 {
+    font-size: var(--step--1);
+    font-weight: 400;
+    line-height: var(--leading-body);
+  }
+  .hl__list {
+    padding: 0;
+    border-top: var(--border);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 1rem + 4vw, 5rem);
+  }
+  .hl__item {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    column-gap: var(--space-xs);
+    row-gap: var(--space-3xs);
+    align-content: start;
+    padding-block: var(--space-m);
+    border-bottom: var(--border);
+  }
+  .hl__n {
+    grid-row: 1;
+    padding-top: 0.6em;
+  }
+  .hl__title {
+    grid-column: 2;
+    font-size: var(--step-2);
+    line-height: var(--leading-snug);
+  }
+  .hl__text {
+    grid-column: 2;
+    max-width: 44ch;
+    font-size: var(--step-0);
+  }
+
+  @media (max-width: 767px) {
+    .hl__list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

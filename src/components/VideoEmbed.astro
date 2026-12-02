@@ -1,0 +1,135 @@
+---
+import Icon from './Icon.astro';
+import { parseVideo } from '../utils/media';
+import ProjectImage from './ProjectImage.astro';
+import { getLocale, useUi } from '../i18n/utils';
+
+interface Props {
+  /** YouTube adresi veya doğrudan .mp4/.webm. Boş/tanınmazsa hiçbir şey render edilmez. */
+  src?: string | null | undefined;
+  title: string;
+  /** Opsiyonel kapak. Yoksa düz yüzey üzerinde oynat butonu gösterilir. */
+  poster?: string | null | undefined;
+  sizes?: string;
+}
+
+const { src, title, poster, sizes = '(max-width: 1472px) 100vw, 1472px' } = Astro.props;
+const video = parseVideo(src);
+const ui = useUi(getLocale(Astro));
+---
+
+{
+  video && (
+    <section class="video" aria-label={ui.project.videoRegion(title)}>
+      <div
+        class="video__frame"
+        data-video
+        data-kind={video.kind}
+        data-src={video.kind === 'file' ? video.src : undefined}
+        data-id={video.kind === 'youtube' ? video.id : undefined}
+        data-title={title}
+      >
+        <button class="video__btn" type="button" aria-label={ui.project.play(title)}>
+          <ProjectImage src={poster} alt="" sizes={sizes} widths={[640, 960, 1280]} />
+          <span class="video__play">
+            <Icon name="play" size={28} />
+          </span>
+        </button>
+      </div>
+    </section>
+  )
+}
+
+<script>
+  function activate(frame: HTMLElement): void {
+    const kind = frame.dataset.kind;
+    const title = frame.dataset.title ?? 'Video';
+    let el: HTMLElement | null = null;
+
+    if (kind === 'youtube' && frame.dataset.id) {
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(frame.dataset.id)}?autoplay=1&rel=0`;
+      iframe.title = title;
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      el = iframe;
+    } else if (kind === 'file' && frame.dataset.src) {
+      const video = document.createElement('video');
+      video.src = frame.dataset.src;
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.setAttribute('aria-label', title);
+      el = video;
+    }
+
+    if (!el) return;
+    frame.replaceChildren(el);
+    el.focus();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-video]').forEach((frame) => {
+    frame.querySelector('button')?.addEventListener('click', () => activate(frame), { once: true });
+  });
+</script>
+
+<style>
+  .video__frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--color-surface);
+    border: var(--border);
+    overflow: hidden;
+  }
+  .video__btn {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    display: grid;
+    place-items: center;
+  }
+  .video__btn :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.8;
+    transition: opacity var(--duration-slow) var(--ease-out);
+  }
+  .video__btn:hover :global(img) {
+    opacity: 1;
+  }
+  .video__play {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 5rem;
+    height: 5rem;
+    border: 1px solid var(--color-text);
+    border-radius: 50%;
+    background: var(--color-bg);
+    color: var(--color-text);
+    transition:
+      border-color var(--duration-base) var(--ease-out),
+      color var(--duration-base) var(--ease-out);
+  }
+  .video__play :global(.icon) {
+    margin-left: 4px;
+  }
+  .video__btn:hover .video__play,
+  .video__btn:focus-visible .video__play {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+  .video__frame :global(iframe),
+  .video__frame :global(video) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #000;
+  }
+</style>

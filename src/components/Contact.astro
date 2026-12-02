@@ -1,0 +1,209 @@
+---
+import Icon from './Icon.astro';
+import { email, socials, hasContact } from '../utils/site';
+import { getLocale, useUi } from '../i18n/utils';
+import type { IconName } from '../types/icon';
+
+const locale = getLocale(Astro);
+const ui = useUi(locale);
+
+// itch.io için genel oyun kolu simgesi kullanılır (marka işareti yerine).
+const socialIcons: Record<string, IconName> = { github: 'github', linkedin: 'linkedin', itch: 'gamepad' };
+---
+
+{
+  hasContact && (
+    <section
+      id="contact"
+      class="contact container"
+      aria-labelledby="contact-title"
+      data-contact
+      data-msg-copied={ui.contact.copied}
+      data-msg-failed={ui.contact.copyFailed}
+    >
+      <header class="contact__head" data-reveal>
+        <p class="label">{ui.contact.eyebrow}</p>
+        <h2 id="contact-title">{ui.contact.title}</h2>
+        <p class="contact__lead">{ui.contact.subtitle}</p>
+      </header>
+
+      {email && (
+        <div class="contact__mail" data-reveal>
+          <button type="button" class="mail" data-copy={email} aria-label={ui.contact.copyAria(email)}>
+            <span class="mail__text" data-copy-text>
+              {email}
+            </span>
+          </button>
+          <p class="contact__hint mono muted">
+            <span>{ui.contact.hint}</span>
+            <span aria-hidden="true">·</span>
+            <a href={`mailto:${email}`}>{ui.contact.openMail}</a>
+          </p>
+          <p class="toast mono" role="status" aria-live="polite" data-toast />
+        </div>
+      )}
+
+      {socials.length > 0 && (
+        <ul class="socials" role="list" data-reveal>
+          {socials.map((s) => (
+            <li>
+              <a class="social" href={s.href} target="_blank" rel="noopener noreferrer" title={s.label}>
+                <Icon name={socialIcons[s.key] ?? 'external'} size={22} />
+                <span class="visually-hidden">
+                  {s.label}
+                  {ui.project.newTab}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  )
+}
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-contact]');
+  const button = root?.querySelector<HTMLButtonElement>('[data-copy]');
+  const text = root?.querySelector<HTMLElement>('[data-copy-text]');
+  const toast = root?.querySelector<HTMLElement>('[data-toast]');
+
+  if (button && text && toast) {
+    let timer: number | undefined;
+
+    const show = (message: string) => {
+      toast.textContent = message;
+      toast.classList.add('is-visible');
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        toast.classList.remove('is-visible');
+        toast.textContent = '';
+      }, 2600);
+    };
+
+    const selectText = () => {
+      const range = document.createRange();
+      range.selectNodeContents(text);
+      const sel = window.getSelection();
+      sel?.removeAllRanges();
+      sel?.addRange(range);
+    };
+
+    button.addEventListener('click', async () => {
+      const value = button.dataset.copy ?? '';
+      try {
+        await navigator.clipboard.writeText(value);
+        show(root?.dataset.msgCopied ?? '');
+      } catch {
+        selectText();
+        show(root?.dataset.msgFailed ?? '');
+      }
+    });
+  }
+</script>
+
+<style>
+  .contact {
+    padding-block: var(--space-section);
+    display: grid;
+    gap: var(--space-xl);
+    border-top: var(--border);
+  }
+  .contact__head {
+    display: grid;
+    gap: var(--space-m);
+  }
+  .contact__lead {
+    font-size: var(--step-1);
+    line-height: 1.5;
+    max-width: 42ch;
+    color: var(--color-text-muted);
+  }
+  .contact__head h2 {
+    font-size: var(--step-4);
+    max-width: 14ch;
+  }
+
+  .contact__mail {
+    display: grid;
+    gap: var(--space-m);
+    justify-items: start;
+  }
+  .mail {
+    text-align: left;
+    font-family: var(--font-display);
+    /* ~17 karakterlik adres kapsayıcıya sığsın: ortasından kırılmasın */
+    font-size: clamp(1.8rem, 8.2vw, 8rem);
+    line-height: 0.95;
+    letter-spacing: -0.025em;
+    overflow-wrap: anywhere;
+  }
+  /* Alt çizgi: yalnızca hover/odakta ve yazının hemen altında (alttaki ipucu metnine taşmaz). */
+  .mail__text {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 0.025em;
+    text-underline-offset: 0.12em;
+    transition: text-decoration-color var(--duration-base) var(--ease-out);
+  }
+  .mail:hover .mail__text,
+  .mail:focus-visible .mail__text {
+    text-decoration-color: var(--color-accent);
+  }
+
+  .contact__hint {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-xs);
+    max-width: none;
+    text-transform: none;
+  }
+  .toast {
+    min-height: 1.5em;
+    max-width: none;
+    color: var(--color-accent);
+    text-transform: none;
+    opacity: 0;
+    transform: translateY(4px);
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      transform var(--duration-base) var(--ease-out);
+  }
+  .toast.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Sosyal bağlantılar: yalnızca logo; ad ekran okuyucu ve ipucu (title) için */
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    padding: 0;
+  }
+  .social {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border: var(--border);
+    color: var(--color-text-muted);
+    text-decoration: none;
+    transition:
+      color var(--duration-base) var(--ease-out),
+      border-color var(--duration-base) var(--ease-out),
+      background-color var(--duration-base) var(--ease-out);
+  }
+  .social:hover,
+  .social:focus-visible {
+    color: var(--color-text);
+    border-color: var(--color-accent);
+    background-color: var(--color-surface);
+  }
+  .social :global(.icon) {
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+  .social:hover :global(.icon) {
+    transform: scale(1.08);
+  }
+</style>

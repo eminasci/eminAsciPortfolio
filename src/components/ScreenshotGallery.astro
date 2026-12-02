@@ -1,0 +1,89 @@
+---
+import { cleanList } from '../types/project';
+import { resolveImage } from '../utils/images';
+import ProjectImage from './ProjectImage.astro';
+import { getLocale, useUi } from '../i18n/utils';
+
+interface Props {
+  /** Boş/null ise hiçbir şey render edilmez. */
+  images?: string[] | null | undefined;
+  title: string;
+}
+
+const { images, title } = Astro.props;
+const ui = useUi(getLocale(Astro));
+// Dosyası bulunamayan görseller listeden düşer (kırık <img> yok).
+const shots = cleanList(images).filter((s) => resolveImage(s));
+---
+
+{
+  shots.length > 0 && (
+    <section class="gallery" aria-labelledby="gallery-title">
+      <h2 id="gallery-title" class="label">
+        {ui.project.screenshots}
+      </h2>
+      <ul
+        class="gallery__track"
+        role="list"
+        tabindex="0"
+        aria-label={ui.project.galleryAria(title)}
+        data-lenis-prevent
+      >
+        {shots.map((src, i) => (
+          <li class="gallery__item">
+            <ProjectImage
+              src={src}
+              alt={ui.project.shotAlt(title, i + 1, shots.length)}
+              sizes="(max-width: 767px) 84vw, 736px"
+              widths={[640, 960, 1440]}
+            />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  .gallery {
+    display: grid;
+    gap: var(--space-s);
+  }
+  .gallery h2 {
+    font-size: var(--step--1);
+    font-weight: 400;
+    line-height: var(--leading-body);
+  }
+  .gallery__track {
+    display: flex;
+    gap: var(--space-s);
+    padding: 0 0 var(--space-s);
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line) transparent;
+  }
+  .gallery__item {
+    flex: none;
+    width: min(78vw, 46rem);
+    scroll-snap-align: start;
+    list-style: none;
+    aspect-ratio: 16 / 10;
+    background: var(--color-surface);
+    border: var(--border);
+  }
+  .gallery__item :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  @media (max-width: 767px) {
+    .gallery__item {
+      width: 84vw;
+    }
+  }
+</style>

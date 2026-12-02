@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ProjectList from '../components/ProjectList.astro';
+import About from '../components/About.astro';
+import Stack from '../components/Stack.astro';
+import Contact from '../components/Contact.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { site, socials } from '../utils/site';
+import { getLocale, useUi, alternatesFor } from '../i18n/utils';
+
+/** / ve /en/ sayfalarının ortak şablonu. Dil, URL'den (Astro.currentLocale) gelir. */
+const locale = getLocale(Astro);
+const ui = useUi(locale);
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: ui.meta.jobTitle,
+  url: Astro.site ? new URL(import.meta.env.BASE_URL, Astro.site).href : undefined,
+  inLanguage: locale,
+  ...(socials.length ? { sameAs: socials.map((s) => s.href) } : {}),
+};
+---
+
+<BaseLayout
+  title={ui.meta.homeTitle(site.name)}
+  description={ui.meta.homeDescription}
+  alternates={alternatesFor('/')}
+>
+  <JsonLd slot="head" data={person} />
+  <Hero />
+  <ProjectList />
+  <About />
+  <Stack />
+  <Contact />
+
+  <script>
+    import { initParallax } from '../scripts/parallax';
+    import { initReveal } from '../scripts/reveal';
+    void initParallax();
+    void initReveal();
+  </script>
+</BaseLayout>

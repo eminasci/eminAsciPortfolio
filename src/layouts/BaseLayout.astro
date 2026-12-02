@@ -1,0 +1,107 @@
+---
+// Başlıklar: Instrument Serif (zarif, yüksek kontrastlı) · gövde: Newsreader (opsz'li) · etiketler: DM Mono
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource/dm-mono/400.css';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../utils/site';
+import { getLocale, useUi, locales, withBase, type Alternates } from '../i18n/utils';
+
+import displayLatin from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
+import displayLatinExt from '@fontsource/instrument-serif/files/instrument-serif-latin-ext-400-normal.woff2?url';
+import bodyLatin from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url';
+import bodyLatinExt from '@fontsource-variable/newsreader/files/newsreader-latin-ext-opsz-normal.woff2?url';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Site köküne göre yol ("/og.jpg") ya da mutlak adres. Verilmezse varsayılan OG görseli. */
+  image?: string | undefined;
+  noindex?: boolean;
+  /** Sayfanın her dildeki yolu: hreflang bağlantıları ve dil seçici için. */
+  alternates?: Alternates | undefined;
+}
+
+const locale = getLocale(Astro);
+const ui = useUi(locale);
+
+const { title, description = ui.meta.defaultDescription, image = withBase('/og-default.jpg'), noindex = false, alternates } =
+  Astro.props;
+
+const absolute = (path: string) => (Astro.site ? new URL(path, Astro.site).href : path);
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const ogImage = Astro.site ? new URL(image, Astro.site).href : image;
+---
+
+<!doctype html>
+<html lang={ui.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080808" />
+    <meta name="color-scheme" content="dark" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {noindex && <meta name="robots" content="noindex" />}
+
+    {
+      alternates && (
+        <>
+          {locales.map((code) => (
+            <link rel="alternate" hreflang={code} href={absolute(alternates[code])} />
+          ))}
+          <link rel="alternate" hreflang="x-default" href={absolute(alternates.tr)} />
+        </>
+      )
+    }
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={ui.ogLocale} />
+    {
+      alternates &&
+        locales
+          .filter((code) => code !== locale)
+          .map((code) => <meta property="og:locale:alternate" content={code === 'en' ? 'en_US' : 'tr_TR'} />)
+    }
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
+
+    <!-- Türkçe karakterler (ğ, ş, ı, İ) latin-ext alt kümesinde: ilk boyamada gerekli. -->
+    <link rel="preload" href={displayLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={displayLatinExt} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyLatinExt} as="font" type="font/woff2" crossorigin />
+
+    <slot name="head" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">{ui.skipLink}</a>
+    <Header alternates={alternates} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      import { initLenis } from '../scripts/lenis';
+      initLenis();
+    </script>
+  </body>
+</html>

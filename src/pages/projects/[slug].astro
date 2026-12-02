@@ -1,0 +1,22 @@
+---
+import type { GetStaticPaths } from 'astro';
+import ProjectPage from '../../templates/ProjectPage.astro';
+import { projects } from '../../utils/projects';
+import type { Project } from '../../types/project';
+
+export const getStaticPaths = (() => {
+  return projects.map((project, index) => ({
+    params: { slug: project.slug },
+    props: { project, index },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  project: Project;
+  index: number;
+}
+
+const { project, index } = Astro.props;
+---
+
+<ProjectPage project={project} index={index} />

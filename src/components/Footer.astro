@@ -1,0 +1,99 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../utils/site';
+import { getLocale, useUi, withBase } from '../i18n/utils';
+import { safeHref } from '../utils/media';
+
+const ui = useUi(getLocale(Astro));
+const year = new Date().getFullYear();
+// CV yoksa/boşsa bağlantı render edilmez.
+const cvPath = safeHref(site.cv);
+const cv = cvPath ? withBase(cvPath) : undefined;
+---
+
+<footer class="footer">
+  <div class="footer__inner container">
+    <p class="mono">© {year} {site.name}</p>
+    <p class="footer__sign muted">{ui.footer.sign(year)}</p>
+    <div class="footer__links">
+      {
+        cv && (
+          <a class="footer__link mono" href={cv} download aria-label={ui.footer.cvAria}>
+            <Icon name="download" size={18} />
+            <span>{ui.footer.cv}</span>
+          </a>
+        )
+      }
+      <a class="footer__top mono" href="#top">
+        <span>{ui.footer.top}</span>
+        <span class="footer__arrow" aria-hidden="true">
+          <Icon name="arrow-left" size={18} />
+        </span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: var(--border);
+  }
+  .footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s) var(--space-l);
+    padding-block: var(--space-l);
+  }
+  .footer__inner p {
+    max-width: none;
+    text-transform: none;
+  }
+  .footer__sign {
+    font-size: var(--step--1);
+  }
+  .footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs) var(--space-l);
+  }
+  .footer__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-2xs) var(--space-s);
+    border: var(--border);
+    text-decoration: none;
+    transition:
+      border-color var(--duration-base) var(--ease-out),
+      background-color var(--duration-base) var(--ease-out);
+  }
+  .footer__link:hover,
+  .footer__link:focus-visible {
+    border-color: var(--color-accent);
+    background-color: var(--color-surface);
+  }
+  .footer__top {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    text-decoration: none;
+    color: var(--color-text-muted);
+    transition: color var(--duration-base) var(--ease-out);
+  }
+  .footer__top:hover,
+  .footer__top:focus-visible {
+    color: var(--color-text);
+  }
+  /* Sol ok → yukarı ok */
+  .footer__arrow {
+    display: inline-flex;
+    transform: rotate(90deg);
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+  .footer__top:hover .footer__arrow {
+    transform: rotate(90deg) translateX(-4px);
+  }
+</style>

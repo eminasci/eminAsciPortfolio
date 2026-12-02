@@ -1,0 +1,56 @@
+---
+import ProjectLink from './ProjectLink.astro';
+import type { Project } from '../types/project';
+import { safeHref } from '../utils/media';
+import { getLocale, useUi } from '../i18n/utils';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const ui = useUi(getLocale(Astro));
+
+const candidates = [
+  { key: 'demo', href: project.demo, label: ui.project.demo, icon: 'external' },
+  { key: 'itch', href: project.itch, label: ui.project.itch, icon: 'gamepad' },
+  { key: 'steam', href: project.steam, label: ui.project.steam, icon: 'bag' },
+  { key: 'github', href: project.github, label: ui.project.github, icon: 'code' },
+] as const;
+
+const links = candidates.filter((l) => safeHref(l.href));
+---
+
+{
+  links.length > 0 && (
+    <section class="plinks" aria-labelledby="plinks-title">
+      <h2 id="plinks-title" class="label">
+        {ui.project.links}
+      </h2>
+      <ul role="list" class="plinks__list">
+        {links.map((l) => (
+          <li>
+            <ProjectLink href={l.href} label={l.label} icon={l.icon} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  .plinks {
+    display: grid;
+    gap: var(--space-s);
+  }
+  .plinks h2 {
+    font-size: var(--step--1);
+    font-weight: 400;
+    line-height: var(--leading-body);
+  }
+  .plinks__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+</style>

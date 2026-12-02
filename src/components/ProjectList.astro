@@ -1,0 +1,501 @@
+---
+import { projects, pad } from '../utils/projects';
+import { cleanString } from '../types/project';
+import { resolveImage } from '../utils/images';
+import { getLocale, useUi, l, tx } from '../i18n/utils';
+import { parseVideo } from '../utils/media';
+import ProjectImage from './ProjectImage.astro';
+import VideoEmbed from './VideoEmbed.astro';
+
+const locale = getLocale(Astro);
+const ui = useUi(locale);
+
+const variants = ['a', 'b', 'c'] as const;
+const ratios = ['5 / 4', '16 / 11', '4 / 5'] as const;
+
+const counts = {
+  all: projects.length,
+  game: projects.filter((p) => p.type === 'game').length,
+  software: projects.filter((p) => p.type === 'software').length,
+};
+
+// Boş kategori için filtre düğmesi render edilmez.
+const filters = [
+  { key: 'all', label: ui.projects.all, count: counts.all },
+  { key: 'game', label: ui.projects.games, count: counts.game },
+  { key: 'software', label: ui.projects.software, count: counts.software },
+].filter((f) => f.key === 'all' || f.count > 0);
+---
+
+<section
+  id="projects"
+  class="plist container"
+  aria-labelledby="plist-title"
+  data-project-list
+  data-status-template={ui.projects.statusTemplate}
+>
+  <header class="plist__head">
+    <p class="label">{ui.projects.eyebrow}</p>
+    <h2 id="plist-title">{ui.projects.title}</h2>
+
+    {
+      filters.length > 2 && (
+        <div class="plist__filters" role="group" aria-label={ui.projects.filterGroup}>
+          {filters.map((f, i) => (
+            <button type="button" class="filter" data-filter={f.key} aria-pressed={i === 0 ? 'true' : 'false'}>
+              <span>{f.label}</span>
+              <span class="filter__count" aria-hidden="true">
+                {String(f.count).padStart(2, '0')}
+              </span>
+            </button>
+          ))}
+        </div>
+      )
+    }
+    <p class="visually-hidden" role="status" aria-live="polite" data-filter-status></p>
+  </header>
+
+  <ol class="plist__items" role="list">
+    {
+      projects.map((p, i) => {
+        const variant = variants[i % variants.length];
+        const ratio = ratios[i % ratios.length];
+        // Videosu olan projede kapak yerine video oynatıcı gösterilir; yoksa kapak; ikisi de yoksa metin satırı.
+        const hasVideo = parseVideo(p.video) !== null;
+        const cover = hasVideo ? undefined : resolveImage(p.cover);
+        const hasMedia = hasVideo || Boolean(cover);
+        const href = l(locale, `/projects/${p.slug}/`);
+        const title = tx(p.title, locale);
+        const role = cleanString(tx(p.role, locale));
+        const summary = tx(p.summary, locale);
+        return (
+          <li class={`item-wrap ${hasMedia ? '' : 'item-wrap--text'}`} data-project data-type={p.type}>
+            <article class={`item item--${variant} ${hasMedia ? '' : 'item--nocover'}`} data-parallax-root>
+              <span class="item__num" aria-hidden="true" data-n={pad(i)}></span>
+
+              {hasVideo && (
+                <div class="item__media item__media--video">
+                  <VideoEmbed
+                    src={p.video}
+                    title={title}
+                    poster={p.poster ?? p.cover}
+                    sizes="(max-width: 767px) 100vw, 58vw"
+                  />
+                </div>
+              )}
+
+              {cover && (
+                <div class="item__media" style={`--ratio:${ratio}`}>
+                  <div class="item__frame">
+                    <ProjectImage
+                      data-speed="0.05"
+                      src={p.cover}
+                      alt=""
+                      sizes="(max-width: 767px) 100vw, 58vw"
+                      widths={[480, 800, 1200, 1600]}
+                    />
+                  </div>
+                </div>
+              )}
+
+              <div class="item__body" data-speed="-0.04">
+                <p class="item__meta mono">
+                  <span class="tag">{ui.projects.type[p.type]}</span>
+                  <span>{p.year}</span>
+                  {role && <span class="muted">{role}</span>}
+                </p>
+                <h3 class="item__title">
+                  <a href={href}>
+                    <span class="visually-hidden">{pad(i)}. </span>
+                    {title}
+                  </a>
+                </h3>
+                <p class="item__summary muted">{summary}</p>
+                <span class="item__line" aria-hidden="true" />
+              </div>
+            </article>
+          </li>
+        );
+      })
+    }
+  </ol>
+</section>
+
+<script>
+  import type { gsap as GsapType } from 'gsap';
+  import { refreshParallax } from '../scripts/parallax';
+
+  // GSAP yalnızca ilk filtre tıklamasında indirilir.
+  let gsap: typeof GsapType | undefined;
+
+  const root = document.querySelector<HTMLElement>('[data-project-list]');
+  if (root) {
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const items = Array.from(root.querySelectorAll<HTMLElement>('[data-project]'));
+    const status = root.querySelector<HTMLElement>('[data-filter-status]');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 'all';
+
+    const matches = (el: HTMLElement, filter: string) => filter === 'all' || el.dataset.type === filter;
+
+    const announce = (filter: string, label: string) => {
+      if (!status) return;
+      const n = items.filter((el) => matches(el, filter)).length;
+      const template = root.dataset.statusTemplate ?? '{label}: {n}';
+      status.textContent = template.replace('{label}', label).replace('{n}', String(n));
+    };
+
+    const apply = async (filter: string, label: string) => {
+      if (filter === current) return;
+      current = filter;
+
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
+      announce(filter, label);
+
+      const next = items.filter((el) => matches(el, filter));
+
+      if (reduced.matches) {
+        items.forEach((el) => (el.hidden = !matches(el, filter)));
+        refreshParallax();
+        return;
+      }
+
+      gsap ??= (await import('gsap')).gsap;
+      const g = gsap;
+      g.killTweensOf(items);
+      const visible = items.filter((el) => !el.hidden);
+
+      g.to(visible, {
+        opacity: 0,
+        y: 24,
+        duration: 0.25,
+        ease: 'power2.in',
+        onComplete: () => {
+          items.forEach((el) => {
+            el.hidden = !matches(el, filter);
+          });
+          g.set(items, { clearProps: 'opacity,transform' });
+          refreshParallax();
+          g.fromTo(
+            next,
+            { opacity: 0, y: 32 },
+            { opacity: 1, y: 0, duration: 0.6, stagger: 0.08, ease: 'power3.out', clearProps: 'opacity,transform' },
+          );
+        },
+      });
+    };
+
+    buttons.forEach((b) => {
+      const label = b.querySelector('span')?.textContent ?? '';
+      b.addEventListener('click', () => apply(b.dataset.filter ?? 'all', label));
+    });
+  }
+</script>
+
+<style>
+  .plist {
+    padding-block: var(--space-section);
+  }
+
+  /* hidden özniteliği display kurallarını ezsin */
+  .item-wrap[hidden] {
+    display: none;
+  }
+
+  /* ---- Başlık ve filtre ---- */
+  .plist__head {
+    display: grid;
+    gap: var(--space-m);
+    margin-bottom: var(--space-2xl);
+  }
+  .plist__head h2 {
+    font-size: var(--step-5);
+  }
+  .plist__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-l);
+    border-bottom: var(--border);
+  }
+  .filter {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-2xs);
+    padding-block: var(--space-xs);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    position: relative;
+    transition: color var(--duration-base) var(--ease-out);
+  }
+  .filter__count {
+    font-size: var(--step--2);
+  }
+  .filter::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+  .filter:hover {
+    color: var(--color-text);
+  }
+  .filter[aria-pressed='true'] {
+    color: var(--color-text);
+  }
+  .filter[aria-pressed='true']::after {
+    transform: scaleX(1);
+  }
+
+  /* ---- Liste ---- */
+  .plist__items {
+    display: grid;
+    gap: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* Görselli projeler geniş nefes alır; yalnızca metinli projeler sıkı, çizgili satırlar olur. */
+  .item-wrap {
+    padding-block: calc(var(--space-section) / 2);
+  }
+  .item-wrap--text {
+    padding-block: var(--space-l);
+    border-top: var(--border);
+  }
+  .item-wrap--text:last-child {
+    border-bottom: var(--border);
+  }
+
+  .item {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+    align-items: start;
+  }
+
+  .item__num::before {
+    content: attr(data-n);
+  }
+  .item__num {
+    font-family: var(--font-display);
+    position: absolute;
+    z-index: 0;
+    top: calc(var(--step-numeral) * -0.42);
+    font-size: var(--step-numeral);
+    font-weight: 400;
+    line-height: 0.85;
+    letter-spacing: -0.05em;
+    color: var(--color-line);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .item__media,
+  .item__body {
+    grid-row: 1;
+    position: relative;
+    z-index: 1;
+  }
+
+  .item__frame {
+    position: relative;
+    aspect-ratio: var(--ratio, 16 / 10);
+    overflow: hidden;
+    background: var(--color-surface);
+    /* Hover'da tam açılır; dinlenme halinde alt kenardan hafif kırpık. */
+    clip-path: inset(0 0 7% 0);
+    transition: clip-path var(--duration-slow) var(--ease-out);
+  }
+  .item__frame :global(img) {
+    position: absolute;
+    left: 0;
+    top: -16%;
+    width: 100%;
+    height: 132%;
+    object-fit: cover;
+  }
+
+  .item__body {
+    display: grid;
+    gap: var(--space-s);
+    align-content: start;
+  }
+
+  .item__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2xs) var(--space-s);
+    max-width: none;
+    text-transform: none;
+  }
+  .tag {
+    padding: 0.1rem var(--space-2xs);
+    border: var(--border);
+    text-transform: uppercase;
+  }
+
+  .item__title {
+    font-size: var(--step-4);
+    line-height: var(--leading-tight);
+  }
+  .item__title a {
+    text-decoration: none;
+  }
+  /* Tüm kartı tıklanabilir yapan uzatılmış link */
+  .item__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+  .item__title a:focus-visible {
+    outline: none;
+  }
+  .item:has(.item__title a:focus-visible) .item__body {
+    outline: var(--focus-ring);
+    outline-offset: 12px;
+  }
+
+  .item__summary {
+    max-width: 38ch;
+  }
+
+  .item__line {
+    display: block;
+    width: 100%;
+    max-width: 14rem;
+    height: 1px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duration-slow) var(--ease-out);
+  }
+
+  .item:hover .item__frame,
+  .item:focus-within .item__frame {
+    clip-path: inset(0 0 0 0);
+  }
+  .item:hover .item__line,
+  .item:focus-within .item__line {
+    transform: scaleX(1);
+  }
+
+  /* ---- Asimetrik yerleşimler ---- */
+  .item--a .item__num {
+    left: -0.06em;
+  }
+  /* Video oynatıcı, kartı kaplayan uzatılmış linkin (z-index 2) üstünde kalır: oynat düğmesi tıklanabilir. */
+  .item__media--video {
+    z-index: 3;
+  }
+  .item--a .item__media {
+    grid-column: 1 / 8;
+  }
+  .item--a .item__body {
+    grid-column: 9 / 13;
+    align-self: end;
+  }
+
+  .item--b {
+    padding-top: var(--space-xl);
+  }
+  .item--b .item__num {
+    right: -0.04em;
+    top: calc(var(--step-numeral) * -0.3);
+  }
+  .item--b .item__body {
+    grid-column: 1 / 6;
+    align-self: center;
+  }
+  .item--b .item__media {
+    grid-column: 6 / 13;
+  }
+
+  .item--c .item__num {
+    left: 38%;
+    top: calc(var(--step-numeral) * -0.5);
+  }
+  .item--c .item__media {
+    grid-column: 2 / 7;
+  }
+  .item--c .item__body {
+    grid-column: 8 / 13;
+    align-self: center;
+  }
+
+  /* Kapaksız proje: numara solda, metin sağda kompakt satır */
+  .item--nocover .item__num {
+    position: static;
+    grid-column: 1 / 3;
+    grid-row: 1;
+    font-size: var(--step-4);
+    line-height: 1;
+    color: var(--color-text-muted);
+    opacity: 0.45;
+  }
+  .item--nocover .item__body {
+    grid-column: 3 / 12;
+    align-self: start;
+  }
+  .item--nocover .item__title {
+    font-size: var(--step-3);
+  }
+
+  /* ---- Mobil ---- */
+  @media (max-width: 767px) {
+    .item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-m);
+    }
+    .item--b {
+      padding-top: 0;
+    }
+    .item-wrap {
+      padding-block: var(--space-xl);
+    }
+    .item-wrap--text {
+      padding-block: var(--space-m);
+    }
+    .item__num {
+      top: calc(var(--step-numeral) * -0.38);
+      left: -0.04em;
+      right: auto;
+    }
+    .item--nocover {
+      gap: var(--space-2xs);
+    }
+    .item--nocover .item__num {
+      order: 0;
+      font-size: var(--step-3);
+    }
+    .item__media {
+      order: 1;
+    }
+    .item__body {
+      order: 2;
+    }
+    .item--c .item__media {
+      width: 80%;
+      margin-left: auto;
+    }
+    /* Dokunmatikte hover yok: çizgi baştan görünür */
+    .item__line {
+      transform: scaleX(1);
+      max-width: 6rem;
+    }
+    .item__frame {
+      clip-path: none;
+    }
+  }
+</style>

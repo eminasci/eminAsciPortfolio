@@ -1,0 +1,142 @@
+---
+import { site } from '../utils/site';
+import { cleanList, cleanString } from '../types/project';
+import { getLocale, useUi, pick, tx } from '../i18n/utils';
+
+const locale = getLocale(Astro);
+const ui = useUi(locale);
+
+const paragraphs = cleanList(pick(site.about, locale));
+const tools = cleanList(site.mainTools);
+const now = cleanString(tx(site.currentlyWorkingOn, locale));
+const location = cleanString(tx(site.location, locale));
+const education = cleanString(tx(site.education, locale));
+const aboutTitle = cleanString(tx(site.aboutTitle, locale)) ?? ui.about.title;
+const years = site.experienceYears && site.experienceYears > 0 ? site.experienceYears : null;
+
+// Yalnızca dolu satırlar panelde görünür.
+const rows = [
+  years ? { k: ui.about.experience, v: ui.about.years(years) } : null,
+  tools.length ? { k: ui.about.tools, v: tools.join(', ') } : null,
+  education ? { k: ui.about.education, v: education } : null,
+  now ? { k: ui.about.now, v: now } : null,
+  location ? { k: ui.about.location, v: location } : null,
+].filter((r): r is { k: string; v: string } => r !== null);
+---
+
+<section id="about" class="about container" aria-labelledby="about-title">
+  <header class="about__head" data-reveal>
+    <p class="label">{ui.about.eyebrow}</p>
+    <h2 id="about-title">{aboutTitle}</h2>
+  </header>
+
+  {
+    paragraphs.length > 0 && (
+      <div class="about__text" data-reveal>
+        {paragraphs.map((p) => (
+          <p>{p}</p>
+        ))}
+      </div>
+    )
+  }
+
+  {
+    rows.length > 0 && (
+      <aside class="status" aria-label={ui.about.panelAria} data-reveal>
+        <p class="status__title mono muted">
+          <span class="status__dot" aria-hidden="true" />
+          {ui.about.panel}
+        </p>
+        <dl class="status__list">
+          {rows.map((r) => (
+            <div class="status__row">
+              <dt class="mono muted">{r.k}</dt>
+              <dd class="mono">{r.v}</dd>
+            </div>
+          ))}
+        </dl>
+      </aside>
+    )
+  }
+</section>
+
+<style>
+  .about {
+    padding-block: var(--space-section);
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+    row-gap: var(--space-xl);
+  }
+  .about__head {
+    grid-column: 1 / 9;
+    display: grid;
+    gap: var(--space-m);
+  }
+  .about__head h2 {
+    font-size: var(--step-5);
+  }
+
+  .about__text {
+    grid-column: 2 / 8;
+    display: grid;
+    gap: var(--space-m);
+    font-size: var(--step-1);
+    line-height: 1.55;
+  }
+
+  .status {
+    grid-column: 9 / 13;
+    grid-row: 2 / span 1;
+    align-self: start;
+    border: var(--border);
+    background: var(--color-surface);
+    padding: var(--space-m);
+    display: grid;
+    gap: var(--space-m);
+  }
+  .status__title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    max-width: none;
+  }
+  .status__dot {
+    width: 6px;
+    height: 6px;
+    background: var(--color-text-muted);
+  }
+  .status__list {
+    display: grid;
+    gap: var(--space-s);
+  }
+  .status__row {
+    display: grid;
+    gap: var(--space-3xs);
+    padding-top: var(--space-s);
+    border-top: var(--border);
+  }
+  .status__row dd {
+    margin: 0;
+    text-transform: none;
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 1023px) {
+    .about__text {
+      grid-column: 1 / 11;
+    }
+    .status {
+      grid-column: 1 / 9;
+      grid-row: auto;
+    }
+  }
+  @media (max-width: 767px) {
+    .about__head,
+    .about__text,
+    .status {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

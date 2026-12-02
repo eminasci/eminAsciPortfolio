@@ -1,0 +1,73 @@
+/* ==========================================================================
+   tokens.css — tasarım sisteminin tek kaynağı
+   ========================================================================== */
+
+:root {
+  /* ---- Renk ---- */
+  --color-bg: #080808;
+  --color-surface: #101010;
+  --color-line: #222222;
+  --color-text: #ede9e1;
+  --color-text-muted: #8f8b85; /* zemin üzerinde ~6:1 kontrast */
+  --color-accent: #ff5b1f; /* sadece önemli etkileşimlerde */
+
+  /* ---- Font aileleri ---- */
+  --font-display: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --font-body: 'Newsreader Variable', 'Newsreader', 'Iowan Old Style', Georgia, serif;
+
+  /* ---- Akışkan tipografi (320px → 1440px) ---- */
+  --step--2: clamp(0.64rem, 0.62rem + 0.1vw, 0.72rem);
+  --step--1: clamp(0.75rem, 0.72rem + 0.15vw, 0.84rem);
+  --step-0: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
+  --step-2: clamp(1.45rem, 1.25rem + 1vw, 2.1rem);
+  --step-3: clamp(1.9rem, 1.45rem + 2.2vw, 3.4rem);
+  --step-4: clamp(2.5rem, 1.7rem + 4vw, 5.2rem);
+  --step-5: clamp(3.25rem, 1.9rem + 6.8vw, 8rem);
+  --step-6: clamp(4.5rem, 2.2rem + 11vw, 12.5rem);
+  --step-numeral: clamp(5rem, 2rem + 15vw, 17rem); /* 01, 02… proje numaraları */
+
+  /* ---- Satır yüksekliği / aralık ---- */
+  --leading-tight: 0.95;
+  --leading-snug: 1.15;
+  --leading-body: 1.6;
+  --tracking-display: -0.015em;
+  --tracking-mono: 0.08em;
+
+  /* ---- Boşluk ölçeği ---- */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6.5rem;
+  --space-3xl: 10rem;
+  --space-section: clamp(6rem, 4rem + 10vw, 14rem);
+  --gutter: clamp(1.25rem, 0.5rem + 3vw, 3.5rem);
+  --measure: 62ch;
+  --container: 92rem;
+
+  /* ---- Katmanlar ---- */
+  --z-base: 0;
+  --z-content: 10;
+  --z-header: 100;
+  --z-menu: 200;
+  --z-toast: 300;
+  --z-grain: 9999;
+
+  /* ---- Geçişler ---- */
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 600ms;
+  --duration-slower: 1000ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ---- Çizgi / kenar ---- */
+  --border: 1px solid var(--color-line);
+  --focus-ring: 2px solid var(--color-accent);
+}

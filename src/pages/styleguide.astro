@@ -1,0 +1,266 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import projectsData from '../data/projects.json';
+import { hasValue, type Project } from '../types/project';
+
+const projects = projectsData as Project[];
+
+const colors = [
+  { name: '--color-bg', value: '#080808', note: 'zemin' },
+  { name: '--color-surface', value: '#101010', note: 'yüzey' },
+  { name: '--color-line', value: '#222222', note: 'çizgi' },
+  { name: '--color-text', value: '#EDE9E1', note: 'ana metin' },
+  { name: '--color-text-muted', value: '#8F8B85', note: 'ikincil metin' },
+  { name: '--color-accent', value: '#FF5B1F', note: 'vurgu (az kullan)' },
+];
+
+const steps = [
+  { token: '--step-6', sample: 'Oyun' },
+  { token: '--step-5', sample: 'Yazılım' },
+  { token: '--step-4', sample: 'Katmanlı dünyalar' },
+  { token: '--step-3', sample: 'Katmanlı dünyalar kurarım' },
+  { token: '--step-2', sample: 'Katmanlı dünyalar kurarım, hareketi hissettiririm' },
+  { token: '--step-1', sample: 'Katmanlı dünyalar kurarım, hareketi hissettiririm' },
+  { token: '--step-0', sample: 'Gövde metni: ağıza alınmış bir ışık, gece boyunca yanan küçük bir lamba.' },
+];
+
+const spaces = ['3xs', '2xs', 'xs', 's', 'm', 'l', 'xl', '2xl', '3xl'];
+
+const optionalFields = ['cover', 'video', 'github', 'itch', 'steam', 'demo', 'screenshots'] as const;
+---
+
+<BaseLayout title="Stil rehberi — [İSİM]" description="Tasarım sistemi önizlemesi." noindex>
+  <div class="guide container">
+    <header class="guide__head">
+      <p class="label">/styleguide</p>
+      <h1>Tasarım sistemi</h1>
+      <p class="muted">Renkler, tipografi, boşluk ve opsiyonel veri mantığı için önizleme.</p>
+    </header>
+
+    <section aria-labelledby="g-color">
+      <h2 id="g-color" class="guide__h">Renk</h2>
+      <ul class="swatches" role="list">
+        {
+          colors.map((c) => (
+            <li class="swatch">
+              <span class="swatch__chip" style={`background:${c.value}`} />
+              <span class="label">{c.name}</span>
+              <span class="mono">{c.value}</span>
+              <span class="muted swatch__note">{c.note}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="g-type">
+      <h2 id="g-type" class="guide__h">Tipografi</h2>
+      <div class="type-list">
+        {
+          steps.map((s) => (
+            <div class="type-row">
+              <span class="label">{s.token}</span>
+              <p class="type-sample" style={`font-size:var(${s.token});max-width:none`}>
+                {s.sample}
+              </p>
+            </div>
+          ))
+        }
+        <div class="type-row">
+          <span class="label">--font-mono</span>
+          <p class="mono" style="max-width:none">Konum: İstanbul · Şu an: yeni bir oyun prototipi</p>
+        </div>
+        <div class="type-row">
+          <span class="label">--step-numeral</span>
+          <p class="numeral" aria-hidden="true">01</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="g-space">
+      <h2 id="g-space" class="guide__h">Boşluk</h2>
+      <ul class="spaces" role="list">
+        {
+          spaces.map((s) => (
+            <li class="space-row">
+              <span class="label">--space-{s}</span>
+              <span class="space-bar" style={`width:var(--space-${s})`} />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section aria-labelledby="g-ui">
+      <h2 id="g-ui" class="guide__h">Etkileşim</h2>
+      <p>
+        Metin içinde bir <a href="#g-ui">link</a>, hover'da vurgu çizgisi alır. Klavye ile Tab'a bas:
+        <a href="#g-type">focus halkası</a> görünür olmalı.
+      </p>
+      <div class="chips">
+        <span class="chip">Oyun</span>
+        <span class="chip">Yazılım</span>
+        <span class="chip chip--accent">Seçili</span>
+      </div>
+      <p class="muted">Bu sayfada metni seçerek ::selection rengini dene.</p>
+    </section>
+
+    <section aria-labelledby="g-data">
+      <h2 id="g-data" class="guide__h">Opsiyonel veri testi</h2>
+      <p class="muted">
+        Dolu alan → yeşil değil, sadece "var". Boş alan → "yok" ve o alan için UI render edilmez
+        (Faz 3'te bileşenlere uygulanacak).
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">proje</th>
+              {optionalFields.map((f) => <th scope="col">{f}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {
+              projects.map((p) => (
+                <tr>
+                  <th scope="row">{p.slug}</th>
+                  {optionalFields.map((f) => (
+                    <td class={hasValue(p[f]) ? 'has' : 'none'}>{hasValue(p[f]) ? 'var' : 'yok'}</td>
+                  ))}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .guide {
+    padding-block: var(--space-2xl) var(--space-section);
+    display: grid;
+    gap: var(--space-2xl);
+  }
+  .guide__head {
+    display: grid;
+    gap: var(--space-s);
+  }
+  .guide__h {
+    font-size: var(--step-2);
+    padding-bottom: var(--space-s);
+    margin-bottom: var(--space-m);
+    border-bottom: var(--border);
+  }
+
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: var(--space-m);
+    padding: 0;
+  }
+  .swatch {
+    display: grid;
+    gap: var(--space-3xs);
+    list-style: none;
+  }
+  .swatch__chip {
+    height: 5rem;
+    border: var(--border);
+    margin-bottom: var(--space-2xs);
+  }
+  .swatch__note {
+    font-size: var(--step--1);
+  }
+
+  .type-list {
+    display: grid;
+    gap: var(--space-m);
+  }
+  .type-row {
+    display: grid;
+    gap: var(--space-3xs);
+    padding-bottom: var(--space-m);
+    border-bottom: var(--border);
+  }
+  .type-sample {
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-display);
+  }
+  .numeral {
+    font-size: var(--step-numeral);
+    line-height: 0.85;
+    font-weight: 400;
+    letter-spacing: var(--tracking-display);
+    color: var(--color-line);
+  }
+
+  .spaces {
+    display: grid;
+    gap: var(--space-2xs);
+    padding: 0;
+  }
+  .space-row {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    align-items: center;
+    gap: var(--space-s);
+    list-style: none;
+  }
+  .space-bar {
+    display: block;
+    height: 0.75rem;
+    background: var(--color-text-muted);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs);
+    margin-block: var(--space-m);
+  }
+  .chip {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    padding: var(--space-3xs) var(--space-xs);
+    border: var(--border);
+    color: var(--color-text-muted);
+  }
+  .chip--accent {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin-top: var(--space-m);
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+  }
+  th,
+  td {
+    text-align: left;
+    padding: var(--space-xs) var(--space-s);
+    border-bottom: var(--border);
+    white-space: nowrap;
+  }
+  thead th {
+    color: var(--color-text-muted);
+    font-weight: 400;
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+  }
+  tbody th {
+    font-weight: 400;
+  }
+  td.none {
+    color: var(--color-text-muted);
+  }
+</style>

@@ -1,0 +1,430 @@
+---
+import { site, hasContact } from '../utils/site';
+import { getLocale, useUi, l, locales, type Alternates } from '../i18n/utils';
+
+interface Props {
+  /** Sayfanın her dildeki yolu. Verilmezse dil seçici gösterilmez (404, styleguide). */
+  alternates?: Alternates | undefined;
+}
+
+const { alternates } = Astro.props;
+const locale = getLocale(Astro);
+const ui = useUi(locale);
+
+const nav = [
+  { href: l(locale, '/#projects'), label: ui.nav.projects },
+  { href: l(locale, '/#about'), label: ui.nav.about },
+  ...(hasContact ? [{ href: l(locale, '/#contact'), label: ui.nav.contact }] : []),
+];
+---
+
+<header class="header" data-header>
+  <div class="header__bar container" data-header-bar>
+    <a class="header__brand" href={l(locale, '/')} aria-label={ui.nav.home(site.name)}>{site.name}</a>
+
+    <div class="header__right">
+      <nav class="header__nav" aria-label={ui.nav.main}>
+        <ul role="list">
+          {
+            nav.map((item) => (
+              <li>
+                <a class="mono" href={item.href} data-nav-link>
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      {
+        alternates && (
+          <div class="header__lang mono" role="group" aria-label={ui.langLabel}>
+            {locales.map((code, i) => (
+              <>
+                {i > 0 && <span class="header__lang-sep" aria-hidden="true">/</span>}
+                {code === locale ? (
+                  <span class="is-current" lang={code} aria-current="true">
+                    {code.toUpperCase()}
+                  </span>
+                ) : (
+                  <a href={alternates[code]} lang={code} hreflang={code} aria-label={ui.switchTo[code]}>
+                    {code.toUpperCase()}
+                  </a>
+                )}
+              </>
+            ))}
+          </div>
+        )
+      }
+
+      <button
+        class="header__toggle mono"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-menu"
+        data-menu-toggle
+        data-label-open={ui.nav.menuOpen}
+        data-label-close={ui.nav.menuClose}
+      >
+        <span data-menu-label>{ui.nav.menuOpen}</span>
+        <span class="header__burger" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="menu" id="site-menu" inert data-menu>
+    <nav class="menu__nav" aria-label={ui.nav.mobile}>
+      <ol role="list">
+        {
+          nav.map((item, i) => (
+            <li>
+              <a href={item.href} data-nav-link>
+                <span class="mono muted" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span class="menu__text">{item.label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const bar = document.querySelector<HTMLElement>('[data-header-bar]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const label = document.querySelector<HTMLElement>('[data-menu-label]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+
+  if (header && bar && toggle && menu) {
+    const root = document.documentElement;
+    let open = false;
+
+    /* ---- Scroll: aşağıda gizle, yukarıda göster ---- */
+    let lastY = window.scrollY;
+    let ticking = false;
+    const setHidden = (hidden: boolean) => bar.classList.toggle('is-hidden', hidden);
+
+    const onScroll = () => {
+      ticking = false;
+      if (open) return;
+      const y = Math.max(0, window.scrollY);
+      header.classList.toggle('is-scrolled', y > 8);
+      const delta = y - lastY;
+      if (y < 80) setHidden(false);
+      else if (delta > 6) setHidden(true);
+      else if (delta < -6) setHidden(false);
+      if (Math.abs(delta) > 6) lastY = y;
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(onScroll);
+        }
+      },
+      { passive: true },
+    );
+    onScroll();
+
+    // Klavye odağı header'a gelince görünür kal.
+    header.addEventListener('focusin', () => setHidden(false));
+
+    /* ---- Mobil menü ---- */
+    const links = () => Array.from(menu.querySelectorAll<HTMLAnchorElement>('a'));
+
+    const setOpen = (next: boolean, restoreFocus = true) => {
+      open = next;
+      header.classList.toggle('is-open', next);
+      toggle.setAttribute('aria-expanded', String(next));
+      if (label) {
+        label.textContent = (next ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? '';
+      }
+      menu.toggleAttribute('inert', !next);
+      root.classList.toggle('menu-open', next);
+
+      if (next) {
+        setHidden(false);
+        window.__lenis?.stop();
+        links()[0]?.focus();
+      } else {
+        window.__lenis?.start();
+        if (restoreFocus) toggle.focus();
+      }
+    };
+
+    toggle.addEventListener('click', () => setOpen(!open));
+
+    document.addEventListener('keydown', (e) => {
+      if (!open) return;
+      if (e.key === 'Escape') {
+        setOpen(false);
+        return;
+      }
+      if (e.key === 'Tab') {
+        // Basit odak tuzağı: toggle + menü linkleri arasında döner.
+        const items = [toggle, ...links()];
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last?.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first?.focus();
+        }
+      }
+    });
+
+    // Masaüstü genişliğe geçilirse menüyü kapat.
+    window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => {
+      if (e.matches && open) setOpen(false, false);
+    });
+
+    /* ---- Nav linkleri: ana sayfadaysak Lenis ile yumuşak kaydır ---- */
+    header.querySelectorAll<HTMLAnchorElement>('[data-nav-link]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        const url = new URL(a.href, window.location.href);
+        const onHome = window.location.pathname === url.pathname;
+        const wasOpen = open;
+        if (wasOpen) setOpen(false, false);
+        if (!onHome || !url.hash) return;
+
+        const target = document.querySelector<HTMLElement>(url.hash);
+        if (!target) return;
+        e.preventDefault();
+        if (window.__lenis) {
+          window.__lenis.scrollTo(target, { offset: 0 });
+        } else {
+          target.scrollIntoView();
+        }
+        history.pushState(null, '', url.hash);
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      });
+    });
+  }
+</script>
+
+<style>
+  .header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: var(--z-header);
+    pointer-events: none;
+  }
+
+  .header__bar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    height: 4.25rem;
+    pointer-events: auto;
+    background: transparent;
+    transition:
+      transform var(--duration-slow) var(--ease-out),
+      background-color var(--duration-base) var(--ease-out);
+  }
+  .header.is-scrolled .header__bar {
+    background: var(--color-bg);
+    box-shadow: 0 1px 0 var(--color-line);
+  }
+  .header.is-open .header__bar {
+    background: transparent;
+    box-shadow: none;
+  }
+  .header__bar.is-hidden {
+    transform: translateY(-100%);
+  }
+
+  .header__brand {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 400;
+    letter-spacing: var(--tracking-display);
+    text-decoration: none;
+  }
+
+  .header__right {
+    display: flex;
+    align-items: center;
+    gap: var(--space-l);
+  }
+
+  .header__lang {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    color: var(--color-text-muted);
+  }
+  .header__lang a,
+  .header__lang .is-current {
+    padding: var(--space-2xs);
+    text-decoration: none;
+  }
+  .header__lang .is-current {
+    color: var(--color-text);
+  }
+  .header__lang a {
+    transition: color var(--duration-base) var(--ease-out);
+  }
+  .header__lang a:hover,
+  .header__lang a:focus-visible {
+    color: var(--color-accent);
+  }
+  .header__lang-sep {
+    color: var(--color-line);
+  }
+
+  .header__nav ul {
+    display: flex;
+    gap: var(--space-l);
+    padding: 0;
+  }
+  .header__nav a {
+    position: relative;
+    text-decoration: none;
+    color: var(--color-text-muted);
+    padding-block: var(--space-2xs);
+    transition: color var(--duration-base) var(--ease-out);
+  }
+  .header__nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+  .header__nav a:hover,
+  .header__nav a:focus-visible {
+    color: var(--color-text);
+  }
+  .header__nav a:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* ---- Mobil menü ---- */
+  .header__toggle {
+    display: none;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-2xs) 0;
+    min-height: 2.75rem;
+  }
+  .header__burger {
+    position: relative;
+    width: 1.5rem;
+    height: 9px;
+  }
+  .header__burger::before,
+  .header__burger::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+  .header__burger::before {
+    top: 0;
+  }
+  .header__burger::after {
+    bottom: 0;
+  }
+  .header.is-open .header__burger::before {
+    transform: translateY(4px) rotate(45deg);
+  }
+  .header.is-open .header__burger::after {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: none;
+    background: var(--color-bg);
+    padding: 6rem var(--gutter) var(--space-xl);
+    pointer-events: auto;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      visibility 0s linear var(--duration-base);
+  }
+  .header.is-open .menu {
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 0s;
+  }
+  .menu__nav {
+    height: 100%;
+    display: grid;
+    align-content: center;
+  }
+  .menu__nav ol {
+    display: grid;
+    gap: var(--space-m);
+    padding: 0;
+  }
+  .menu__nav a {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-m);
+    text-decoration: none;
+    padding-block: var(--space-2xs);
+    border-bottom: var(--border);
+  }
+  .menu__text {
+    font-family: var(--font-display);
+    font-size: var(--step-5);
+    line-height: 1;
+    letter-spacing: var(--tracking-display);
+  }
+  .menu__nav a:hover .menu__text,
+  .menu__nav a:focus-visible .menu__text {
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 767px) {
+    .header__right {
+      gap: var(--space-s);
+    }
+    .header__nav {
+      display: none;
+    }
+    .header__toggle {
+      display: inline-flex;
+    }
+    .menu {
+      display: block;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .header__bar.is-hidden {
+      /* Hareket azaltma: kaydırma animasyonu yok, yine de gizlenir */
+      transition: none;
+    }
+  }
+</style>
+
+<style is:global>
+  html.menu-open {
+    overflow: hidden;
+  }
+</style>

@@ -1,0 +1,84 @@
+{
+  "name": "Emin Aşcı",
+  "tagline": {
+    "tr": "Oyuncuyu oyunda tutan şey iyi mekaniklerdir.",
+    "en": "What keeps a player in the game is good mechanics."
+  },
+  "email": "eminasci@hotmail.com",
+  "location": null,
+  "status": null,
+  "experienceYears": 3,
+  "mainTools": [
+    "Unity",
+    "Phaser.js",
+    ".NET",
+    "Nakama"
+  ],
+  "currentlyWorkingOn": {
+    "tr": "Minticity'de oyun geliştirici",
+    "en": "Game developer at Minticity"
+  },
+  "about": {
+    "tr": [
+      "Merhaba, ben Emin. Celal Bayar Üniversitesi Yazılım Mühendisliği mezunu, 3 yılı aşkın deneyime sahip bir yazılım mühendisi ve oyun geliştiricisiyim. Odağım; oyuncuyu akışta tutan, tekrar oynanabilir ve tatmin edici oyun mekanikleri kurgulamak.",
+      "Unity, Phaser.js, .NET ve Nakama ekosisteminde çalışarak hem güçlü bir oyun hissiyatı (game feel) hem de temiz, ölçeklenebilir bir yazılım mimarisini bir araya getiriyorum. Kendi oyun projelerimi geliştirmenin yanı sıra eğitim teknolojileri ve oyunlaştırma alanında etkileşimli sistemler inşa ediyorum."
+    ],
+    "en": [
+      "Hi, I'm Emin. I'm a software engineer and game developer with over 3 years of experience, a graduate of Celal Bayar University's Software Engineering program. My focus is designing game mechanics that keep players in flow, stay replayable and feel satisfying.",
+      "Working in the Unity, Phaser.js, .NET and Nakama ecosystem, I combine strong game feel with clean, scalable software architecture. Alongside developing my own game projects, I build interactive systems in educational technology and gamification."
+    ]
+  },
+  "stack": [
+    {
+      "label": {
+        "tr": "Oyun",
+        "en": "Games"
+      },
+      "items": [
+        "Unity",
+        "Phaser.js",
+        "C#"
+      ]
+    },
+    {
+      "label": {
+        "tr": "Yazılım",
+        "en": "Software"
+      },
+      "items": [
+        "Vue.js",
+        "JavaScript",
+        ".NET",
+        "Nakama",
+        "ASP.NET Core",
+        "C++"
+      ]
+    },
+    {
+      "label": {
+        "tr": "Süreç",
+        "en": "Process"
+      },
+      "items": [
+        "Git",
+        "GitLab",
+        "GitHub",
+        "Jira"
+      ]
+    }
+  ],
+  "socials": {
+    "github": "https://github.com/eminasci",
+    "linkedin": "https://www.linkedin.com/in/emin-a%C5%9Fc%C4%B1-252a7b252",
+    "itch": ""
+  },
+  "aboutTitle": {
+    "tr": "Oyuncuyu oyunda tutan şey iyi mekaniklerdir.",
+    "en": "What keeps a player in the game is good mechanics."
+  },
+  "education": {
+    "tr": "Celal Bayar Üniversitesi, Yazılım Mühendisliği",
+    "en": "Celal Bayar University, Software Engineering"
+  },
+  "cv": "/cv/Emin-Asci-CV.pdf"
+}
