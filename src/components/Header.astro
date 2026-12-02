@@ -48,7 +48,7 @@ const nav = [
                     {code.toUpperCase()}
                   </span>
                 ) : (
-                  <a href={alternates[code]} lang={code} hreflang={code} aria-label={ui.switchTo[code]}>
+                  <a href={alternates[code]} lang={code} hreflang={code} aria-label={`${code.toUpperCase()}: ${ui.switchTo[code]}`}>
                     {code.toUpperCase()}
                   </a>
                 )}

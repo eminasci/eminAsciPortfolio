@@ -18,7 +18,7 @@ const cv = cvPath ? withBase(cvPath) : undefined;
     <div class="footer__links">
       {
         cv && (
-          <a class="footer__link mono" href={cv} download aria-label={ui.footer.cvAria}>
+          <a class="footer__link mono" href={cv} download aria-label={`${ui.footer.cv}: ${ui.footer.cvAria}`}>
             <Icon name="download" size={18} />
             <span>{ui.footer.cv}</span>
           </a>

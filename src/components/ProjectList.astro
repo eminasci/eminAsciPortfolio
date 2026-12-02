@@ -453,12 +453,12 @@ const filters = [
 
   /* ---- Mobil ---- */
   @media (max-width: 767px) {
+    /* Tek sütun: her şey tam genişlik, soldan hizalı; numara küçük ve akışın içinde */
     .item {
       display: flex;
       flex-direction: column;
+      align-items: stretch;
       gap: var(--space-m);
-    }
-    .item--b {
       padding-top: 0;
     }
     .item-wrap {
@@ -467,27 +467,26 @@ const filters = [
     .item-wrap--text {
       padding-block: var(--space-m);
     }
-    .item__num {
-      top: calc(var(--step-numeral) * -0.38);
-      left: -0.04em;
-      right: auto;
+    .item__num,
+    .item--nocover .item__num {
+      position: static;
+      order: 0;
+      font-size: var(--step-3);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--color-text-muted);
+      opacity: 0.45;
     }
     .item--nocover {
       gap: var(--space-2xs);
     }
-    .item--nocover .item__num {
-      order: 0;
-      font-size: var(--step-3);
-    }
     .item__media {
       order: 1;
+      width: 100%;
+      margin: 0;
     }
     .item__body {
       order: 2;
-    }
-    .item--c .item__media {
-      width: 80%;
-      margin-left: auto;
     }
     /* Dokunmatikte hover yok: çizgi baştan görünür */
     .item__line {
